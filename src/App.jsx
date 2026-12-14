@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   PackageCheck, ShieldAlert, Sparkles, Scissors,
   FilePlus2, Mic, ArrowLeft, ShieldCheck, Eye, Lock
@@ -61,6 +61,28 @@ export default function App() {
   const [safeShare, setSafeShare] = useState(true);
   const [pdfSubTab, setPdfSubTab] = useState('extract');
 
+  // Sync tool navigation with browser/phone Back button
+  const openTool = (toolId) => {
+    window.history.pushState({ tool: toolId }, '');
+    setActiveTool(toolId);
+  };
+
+  const goHome = () => {
+    if (window.history.state?.tool) {
+      window.history.back();
+    } else {
+      setActiveTool(null);
+    }
+  };
+
+  useEffect(() => {
+    const handlePopState = (e) => {
+      setActiveTool(e.state?.tool || null);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   return (
     <div className={`min-h-screen bg-slate-50 text-slate-900 ${easyMode ? 'text-lg' : 'text-base'}`}>
       {/* Top Bar */}
@@ -69,14 +91,15 @@ export default function App() {
           <div className="flex items-center gap-3">
             {activeTool && (
               <button
-                onClick={() => setActiveTool(null)}
-                className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center gap-1 font-medium cursor-pointer"
+                onClick={goHome}
+                className="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center gap-1 font-medium cursor-pointer"
               >
                 <ArrowLeft className="w-5 h-5" /> Home
               </button>
             )}
             <h1
-              onClick={() => setActiveTool(null)}
+              onClick={goHome}
+              style={{ color: '#4f46e5' }}
               className="text-2xl font-bold tracking-tight text-indigo-600 cursor-pointer"
             >
               Shrink
@@ -90,7 +113,7 @@ export default function App() {
               className={`px-3.5 py-2 rounded-full text-sm font-medium flex items-center gap-1.5 border cursor-pointer transition ${
                 safeShare
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                  : 'bg-white text-slate-500 border-slate-300'
+                  : 'bg-white text-slate-600 border-slate-300'
               }`}
             >
               <Lock className="w-4 h-4" />
@@ -126,7 +149,7 @@ export default function App() {
                 </span>
               </div>
 
-              <h2 className={`${easyMode ? 'text-3xl' : 'text-2xl'} font-bold mb-1`}>
+              <h2 className={`${easyMode ? 'text-3xl' : 'text-2xl'} font-bold text-slate-900 mb-1`}>
                 Shrink Image or PDF to Exact Size
               </h2>
               <p className="text-slate-600 mb-6">
@@ -148,7 +171,7 @@ export default function App() {
                 return (
                   <button
                     key={tool.id}
-                    onClick={() => setActiveTool(tool.id)}
+                    onClick={() => openTool(tool.id)}
                     className={`text-left bg-white border-2 border-slate-200 hover:border-indigo-500 rounded-2xl transition shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between ${
                       easyMode ? 'p-7' : 'p-6'
                     }`}
@@ -164,7 +187,7 @@ export default function App() {
                           </span>
                         )}
                       </div>
-                      <h4 className={`${easyMode ? 'text-xl' : 'text-lg'} font-bold mb-1`}>
+                      <h4 className={`${easyMode ? 'text-xl' : 'text-lg'} font-bold text-slate-900 mb-1`}>
                         {tool.title}
                       </h4>
                       <p className="text-slate-600 text-sm leading-relaxed">{tool.desc}</p>
@@ -177,7 +200,7 @@ export default function App() {
         ) : (
           /* Active Tool Workspace */
           <div className="bg-white border-2 border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <h2 className="text-2xl font-bold mb-6">
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">
               {SECONDARY_TOOLS.find((t) => t.id === activeTool)?.title}
             </h2>
 
