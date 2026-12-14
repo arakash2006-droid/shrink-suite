@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/shrink-suite/sw.js', { scope: '/shrink-suite/' })})}
