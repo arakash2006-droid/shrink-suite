@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
 import {
-  PackageCheck, ShieldAlert, Sparkles, Scissors,
+  PackageCheck,  Sparkles, Scissors,
   FilePlus2, Mic, ArrowLeft, ShieldCheck, Eye, Lock
 } from 'lucide-react';
 import ImagePdfShrink from './components/ImagePdfShrink';
 import PortalPacker from './components/PortalPacker';
-import IdRedactor from './components/IdRedactor';
 import ScanCleaner from './components/ScanCleaner';
 import PdfExtractor from './components/PdfExtractor';
 import PdfMerger from './components/PdfMerger';
@@ -20,13 +19,6 @@ const SECONDARY_TOOLS = [
     desc: 'Batch-resize photo, signature & PDFs for Kerala PSC, UPSC, SSC & job forms',
     badge: 'Popular',
     icon: PackageCheck,
-  },
-  {
-    id: 'redact',
-    title: 'ID & Sensitive Info Redactor',
-    desc: 'Permanently black out Aadhaar/PAN numbers & addresses before sharing',
-    badge: 'Privacy',
-    icon: ShieldAlert,
   },
   {
     id: 'scan-clean',
@@ -205,7 +197,6 @@ export default function App() {
             </h2>
 
             {activeTool === 'portal-pack' && <PortalPacker easyMode={easyMode} />}
-            {activeTool === 'redact' && <IdRedactor easyMode={easyMode} />}
             {activeTool === 'scan-clean' && <ScanCleaner easyMode={easyMode} />}
             {activeTool === 'template-clone' && <PdfTemplateCloner easyMode={easyMode} />}
             {activeTool === 'voice-text' && <TextVoiceToPdf easyMode={easyMode} />}
