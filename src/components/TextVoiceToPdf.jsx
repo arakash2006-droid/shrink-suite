@@ -262,7 +262,7 @@ export default function TextVoiceToPdf({ easyMode }) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Document Title (optional)"
-          className={`flex-1 min-w-[200px] border border-slate-300 rounded-xl px-4 py-3 bg-white font-semibold ${
+          className={`flex-1 min-w-50 border border-slate-300 rounded-xl px-4 py-3 bg-white font-semibold ${
             easyMode ? 'text-xl' : 'text-base'
           }`}
         />
